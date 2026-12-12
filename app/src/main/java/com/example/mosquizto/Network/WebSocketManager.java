@@ -20,6 +20,7 @@ import androidx.lifecycle.MutableLiveData;
 import com.example.mosquizto.Activities.NotificationActivity;
 import com.example.mosquizto.Dto.response.NotificationResponse;
 import com.example.mosquizto.MainActivity;
+import com.example.mosquizto.BuildConfig;
 import com.example.mosquizto.R;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
@@ -119,7 +120,7 @@ public class WebSocketManager {
     public void connect(String token) {
         if (stompClient != null && stompClient.isConnected()) return;
 
-        String url = context.getString(R.string.ws_base_url) + context.getString(R.string.ws_endpoint);
+        String url = BuildConfig.WS_URL;
         stompClient = Stomp.over(Stomp.ConnectionProvider.OKHTTP, url);
 
         List<StompHeader> headers = new ArrayList<>();

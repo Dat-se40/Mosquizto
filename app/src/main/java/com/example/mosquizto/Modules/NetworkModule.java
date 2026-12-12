@@ -1,6 +1,7 @@
 package com.example.mosquizto.Modules;
 
 import android.content.Context;
+import com.example.mosquizto.BuildConfig;
 
 import com.example.mosquizto.Network.itf.MediaApi;
 import com.example.mosquizto.Services.AuthInterceptor;
@@ -59,7 +60,7 @@ public class NetworkModule {
     @Singleton
     public Retrofit provideRetrofit(OkHttpClient okHttpClient, Gson gson) {
         return new Retrofit.Builder()
-                .baseUrl("http://10.0.2.2:8080/")
+                .baseUrl(BuildConfig.API_BASE_URL)
                 .client(okHttpClient)
                 .addConverterFactory(GsonConverterFactory.create(gson))
                 .build();

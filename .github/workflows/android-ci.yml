@@ -1,0 +1,63 @@
+name: Android CI
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      # Public build settings; PRs never receive signing secrets.
+      DEBUG_API_URL: ${{ vars.DEBUG_API_URL || 'http://10.0.2.2:8080/' }}
+      DEBUG_WS_URL: ${{ vars.DEBUG_WS_URL || 'ws://10.0.2.2:8080/ws-connection' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          # Gradle daemon criteria require 21; Java/Kotlin compilation targets 17.
+          java-version: |
+            17
+            21
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: ${{ github.event_name == 'pull_request' }}
+      - name: Android Lint
+        run: bash ./gradlew --no-daemon --console=plain :app:lintDebug
+      - name: Unit tests
+        run: bash ./gradlew --no-daemon --console=plain :app:testDebugUnitTest
+      - name: Build debug APK
+        run: bash ./gradlew --no-daemon --console=plain :app:assembleDebug
+      - name: Upload reports (including failed checks)
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: android-ci-reports
+          path: |
+            app/build/reports/
+            app/build/test-results/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: mosquizto-debug
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14

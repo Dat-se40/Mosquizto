@@ -380,8 +380,6 @@
     <string name="tag_search" translatable="false">search</string>
     <string name="tag_library" translatable="false">library</string>
     <string name="tag_folder_dialog" translatable="false">FolderDialog</string>
-    <string name="ws_base_url" translatable="false">ws://10.0.2.2:8080</string>
-    <string name="ws_endpoint" translatable="false">/ws-connection</string>
     <string name="ws_topic_invitation" translatable="false">/user/queue/invitation</string>
     <string name="ws_topic_report" translatable="false">/user/queue/report</string>
     <string name="msg_login_event" translatable="false">Discover broadcast success. Connect with token: %1$s</string>

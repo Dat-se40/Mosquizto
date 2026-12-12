@@ -38,3 +38,11 @@ docs/
 .gradle-user/
 .gradle-build-cache/
 .README_Legacy.md
+
+# Release signing material (configure through environment / GitHub Secrets)
+*.jks
+*.keystore
+*.p12
+keystore.properties
+*.keystore.base64
+release-assets/
