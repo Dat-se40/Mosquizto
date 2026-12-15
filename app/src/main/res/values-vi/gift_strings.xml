@@ -1,0 +1,14 @@
+<resources>
+    <string name="nav_gift">Quà tặng</string>
+    <string name="gift_back">Quay lại</string>
+    <string name="gift_retry">Thử lại</string>
+    <string name="gift_loading">Đang mở quà…</string>
+    <string name="gift_coming_soon">Sắp ra mắt!</string>
+    <string name="gift_coming_soon_message">Quà tặng chưa được mở. Bạn hãy thử lại sau một chút nhé.</string>
+    <string name="gift_sign_in">Bạn cần đăng nhập lại</string>
+    <string name="gift_sign_in_message">Quay lại tài khoản và đăng nhập để mở quà nhé.</string>
+    <string name="gift_error">Chưa mở được quà</string>
+    <string name="gift_error_message">Kiểm tra kết nối mạng hoặc thử lại sau một chút nhé.</string>
+    <string name="gift_update">Cần cập nhật ứng dụng</string>
+    <string name="gift_update_message">Món quà này cần phiên bản mới hơn. Hãy cập nhật Mosquizto nhé.</string>
+</resources>

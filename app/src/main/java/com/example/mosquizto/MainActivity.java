@@ -125,6 +125,9 @@ public class MainActivity extends AppCompatActivity {
             } else if (id == R.id.nav_library) {
                 switchToLibrary();
                 return true;
+            } else if (id == R.id.nav_gift) {
+                startActivity(new Intent(this, com.example.mosquizto.Activities.GiftActivity.class));
+                return false;
             } else if (id == R.id.nav_profile) {
                 Intent profileIntent = new Intent(this, ProfilePage.class);
                 profileIntent.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);

@@ -20,6 +20,7 @@
         android:theme="@style/Theme.Mosquizto"
         android:name=".MosquiztoApp">
 
+        <activity android:name=".Activities.GiftActivity" android:exported="false" />
         <activity
             android:name=".Activities.Login"
             android:exported="false"

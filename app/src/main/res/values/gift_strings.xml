@@ -1,0 +1,14 @@
+<resources>
+    <string name="nav_gift">Gifts</string>
+    <string name="gift_back">Back</string>
+    <string name="gift_retry">Try again</string>
+    <string name="gift_loading">Opening your gift…</string>
+    <string name="gift_coming_soon">Coming soon!</string>
+    <string name="gift_coming_soon_message">Gifts are not available yet. Try again in a moment.</string>
+    <string name="gift_sign_in">Please sign in again</string>
+    <string name="gift_sign_in_message">Return to your account and sign in to open gifts.</string>
+    <string name="gift_error">Unable to open your gift</string>
+    <string name="gift_error_message">Check your connection or try again shortly.</string>
+    <string name="gift_update">App update needed</string>
+    <string name="gift_update_message">This gift requires a newer app. Please update Mosquizto.</string>
+</resources>
